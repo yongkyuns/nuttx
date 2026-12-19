@@ -657,9 +657,9 @@ static int my_read(struct gspi_dev_s   *gspi,
    * bits to transmit to the chip. Since we only send the 32-bit command
    * word we set X to 31.
    *
-   * We load Y with the number of bits to read.  This is based on the
-   * byte count in "length" which we round up to a 32-bit boundary so the
-   * pio program will be sure to autopush the final data to the output fifo.
+   * We load Y with one less than the number of bits to read.  This is
+   * based on the byte count in "length" which we round up to a 32-bit
+   * boundary so PIO autopushes the final data to the output fifo.
    *
    * This is slightly magical.  The way we load the X is to first
    * push the number of bits to transmit onto the transmit fifo.
@@ -675,17 +675,24 @@ static int my_read(struct gspi_dev_s   *gspi,
   rp23xx_pio_sm_put(rp_io->pio, rp_io->pio_sm, 31);
   rp23xx_pio_sm_exec(rp_io->pio, rp_io->pio_sm, pio_encode_out(pio_x, 32));
 
-  /* Y-- executes one more iteration than its initial value. Round the
-   * receive extent to DMA words, then encode that bit count minus one.
-   */
+  /* RX bit length is 32 bits for each 4 bytes requested. */
 
-  bit_length = 32 * ((length + 3) / 4) - 1;
+  bit_length = 32 * ((length + 3) / 4);
 
   /* For F1 reads add 32 bits for delay */
 
   if (function == gspi_f1_backplane)
     {
       bit_length += 32;
+    }
+
+  /* Y-- executes one more iteration than its initial value.  Avoid
+   * subtracting from an empty extent.
+   */
+
+  if (bit_length > 0)
+    {
+      bit_length--;
     }
 
   rp23xx_pio_sm_put(rp_io->pio, rp_io->pio_sm, bit_length);
