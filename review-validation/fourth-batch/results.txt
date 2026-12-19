@@ -1,0 +1,90 @@
+Pico 2 W RP2350/CYW43439: Arm GNU GCC 16.2.0, macOS 27.0.1 arm64.
+NuttX ea17c68998b07d616f6c62e484ae239403220265; Apps 88cbf7b8225c5a711d5b06995b4493555fcc1253.
+CYW43439 binary SHA-256 95fec95d0bdbe59ab0906cfc4f56d9dbea089fe5f8f668650d2d5c160ccc0c81.
+Matched Pico config normalized SHA-256 87600944b846780b61e1c365e1b7c7fa91d8371756d4b32af61a8cd25640aae7
+stock UF2 SHA-256 17a0fb35f2e647372752baf3908ba6048453c54dd6670b80ff5dbd8424aa3f5d
+FLASH:      534220 B         4 MB     12.74%
+RAM:      124896 B       512 KB     23.82%
+Generating: nuttx.uf2
+Done.
+patched UF2 SHA-256 39bed1cf6622c87bf730bfdaf0814fd30feb61b9d46a2bb4d0d671a5d09bc60e
+FLASH:      534268 B         4 MB     12.74%
+RAM:      124896 B       512 KB     23.82%
+Generating: nuttx.uf2
+Done.
+Original Pico flash read and verified (4 MiB)
+IMAGE stock
+NuttX  0.0.0 ea17c689-dirty Dec 19 2026 17:30:06 arm raspberrypi-pico-2-w
+CYW_IRQ attach=0 repeated_enable=11001100 enable_during_transfer=101100 pass=0
+CHECK irq exit=1
+VIDEO sensor_failure fd_negative=1 errno=19 data_init=0 pass=1
+VIDEO data_failure fd_negative=1 errno=5 sensor_uninit=0 active=1 pass=0
+VIDEO retry opened=0 errno=19
+VIDEO fixture_cleanup=1
+VIDEO normal_two_opens held=1 final_released=1 pass=1
+CHECK video exit=1
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=10
+WLAN scan 2: status=0 AP_count=9
+WLAN scan 3: status=0 AP_count=10
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+Pico-to-Mac size=16 status=1 tx_rx=('10', '0')
+Pico-to-Mac size=512 status=0 tx_rx=('10', '10')
+Mac-to-Pico status=0 tx_rx=('20', '20')
+WLAN scan after traffic status=0 AP_count=7
+Pico-to-Mac after scan status=0 tx_rx=('5', '5')
+IMAGE patched
+NuttX  0.0.0 ea17c689-dirty Dec 19 2026 17:30:40 arm raspberrypi-pico-2-w
+CYW_IRQ attach=0 repeated_enable=11000100 enable_during_transfer=100100 pass=1
+CHECK irq exit=0
+VIDEO sensor_failure fd_negative=1 errno=19 data_init=0 pass=1
+VIDEO data_failure fd_negative=1 errno=5 sensor_uninit=1 active=0 pass=1
+VIDEO retry opened=1 errno=0
+VIDEO normal_two_opens held=1 final_released=1 pass=1
+CHECK video exit=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=7
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=7
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+Pico-to-Mac size=16 status=1 tx_rx=('10', '9')
+Pico-to-Mac size=512 status=0 tx_rx=('10', '10')
+Mac-to-Pico status=0 tx_rx=('20', '20')
+WLAN scan after traffic status=0 AP_count=6
+Pico-to-Mac after scan status=0 tx_rx=('5', '5')
+RESTORE PASS 4 MiB byte-verified; original firmware boot confirmed
+
+Native ARM64 macOS 27.0.1 (Apple Clang 21.0.0) simulator:
+stock effective config SHA-256 86a511f7fda3152d3fa02e89a42f700f8557d10edbfffbf7032292616a5a3bda
+patched effective config SHA-256 2986da66961650f6642ddd2aa812a40f3acbdc483cb611f9b82b0a52784491d6
+stock native image SHA-256 5a722689a41bc1e29702eb13c0bc3f42600f3c66190fb9e87e4c887c7ff013fe
+LD:  nuttx (native Mach-O arm64)
+config-only native image SHA-256 9dad17ede65d37d42dbab89d61855d966a47d676e07e2339cc78b37e3283b28d
+LD:  nuttx (native Mach-O arm64)
+patched native image SHA-256 b53c751f13c2dfd38a52b03e0f01d6a634f55c69fa57b3ca14e950fb72a6da3c
+LD:  nuttx (native Mach-O arm64)
+stock
+SIM_PTY open_errno=2
+config-only
+SIM_PTY announcement=buffered
+SIM_PTY received=0 valid=0 sent=-1
+patched-runtime-1
+SIM_PTY announcement=visible peer_reply=exact
+/dev/ttyNXRSReview connected to pseudotty: /dev/ttys005
+SIM_PTY received=4 valid=1 sent=4
+patched-runtime-2
+SIM_PTY announcement=visible peer_reply=exact
+/dev/ttyNXRSReview connected to pseudotty: /dev/ttys005
+SIM_PTY received=4 valid=1 sent=4
+patched-runtime-3
+SIM_PTY announcement=visible peer_reply=exact
+/dev/ttyNXRSReview connected to pseudotty: /dev/ttys005
+SIM_PTY received=4 valid=1 sent=4
+
+All candidate C/header files: full-file nxstyle PASS. All five changed files: upstream codespell and unchanged UTF-8 conversion PASS.

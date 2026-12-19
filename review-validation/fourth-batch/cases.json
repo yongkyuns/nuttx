@@ -1,0 +1,57 @@
+[
+  {
+    "repo": "nuttx",
+    "slug": "rp23xx-cyw-irq-state",
+    "source": "upstream/nuttx/patches/0015-rp23xx-cyw43439-irq-state.patch",
+    "base": "ea17c68998b07d616f6c62e484ae239403220265",
+    "files": [
+      {
+        "path": "arch/arm/src/rp23xx/rp23xx_cyw43439.c",
+        "before_sha": "0f74fb2617e55e206e5859ded597ed5bb8188576",
+        "after_sha": "54f197b6d20e69eed3e643fccda6ef4bc38044a0"
+      },
+      {
+        "path": "arch/arm/src/rp23xx/rp23xx_cyw43439.h",
+        "before_sha": "5afd9636d8061b0db5a979914af6e0bcb9b7cf49",
+        "after_sha": "422564ef3296743c0527bf50bc1f34084775be2e"
+      }
+    ],
+    "head": "f92988a99fa6ab749bf45bef2183e28ced5d3ef3",
+    "fork_ci_base": "984aa9276748512e2a9719e4bce74cca06636ef2"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "video-open-rollback",
+    "source": "upstream/nuttx/patches/0071-video-capture-lifecycle-errors.patch",
+    "base": "ea17c68998b07d616f6c62e484ae239403220265",
+    "files": [
+      {
+        "path": "drivers/video/v4l2_cap.c",
+        "before_sha": "502c99ed394cbf1b43fb057868eae13c431fd6b8",
+        "after_sha": "2830ae5daec127a70b607f1b64da881c7ec11534"
+      }
+    ],
+    "head": "e44b43aa7357252be2e6930c3b24d22d57eb8b7c",
+    "fork_ci_base": "984aa9276748512e2a9719e4bce74cca06636ef2"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "sim-macos-pty",
+    "source": "upstream/nuttx/patches/0134-sim-macos-pty.patch",
+    "base": "ea17c68998b07d616f6c62e484ae239403220265",
+    "files": [
+      {
+        "path": "arch/sim/Kconfig",
+        "before_sha": "0259068993f6d4a08c62853e60b70fa1900c634c",
+        "after_sha": "77faccabd600859f59ae7d01e2303458d187988e"
+      },
+      {
+        "path": "arch/sim/src/sim/posix/sim_hostuart.c",
+        "before_sha": "c63f92b9d13f487aa4b37ead278232bf80822f76",
+        "after_sha": "aecd67a66780e93e5816c071555d6ae3733b6b88"
+      }
+    ],
+    "head": "ac2c01d6a793a4746c11e8197dab55194ee2a163",
+    "fork_ci_base": "984aa9276748512e2a9719e4bce74cca06636ef2"
+  }
+]
