@@ -150,9 +150,9 @@ static int my_init(gspi_dev_t  *gspi)
   irqstate_t            flags;
   int                   pio_sm;
   rp23xx_pio_sm_config  config =
-    {
-      0
-    };
+  {
+    0
+  };
 
   /* Make sure the cyw43439 chip is deselected, and off.
    * so we know it is reset
@@ -187,7 +187,10 @@ static int my_init(gspi_dev_t  *gspi)
 
       /* If we did not get one try the next pio block, if any. */
 
-      if (pio_sm < 0) continue;
+      if (pio_sm < 0)
+        {
+          continue;
+        }
 
       rp_io->pio_sm = pio_sm;
 
@@ -333,7 +336,10 @@ static int my_interrupt_enable(gspi_dev_t  *gspi,
 
   if (enable)
     {
-      if (--disable_count <= 0) rp23xx_gpio_enable_irq(rp_io->gpio_intr);
+      if (--disable_count <= 0)
+        {
+          rp23xx_gpio_enable_irq(rp_io->gpio_intr);
+        }
     }
   else
     {
@@ -858,7 +864,7 @@ gspi_dev_t *rp23xx_cyw_setup(uint8_t gpio_on,
       kmm_free(gspi);
       kmm_free(rp_io);
 
-      set_errno(err);
+      set_errno(-err);
       return NULL;
     }
 
