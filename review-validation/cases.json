@@ -8,8 +8,8 @@
     "headers": [],
     "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
     "before_sha": "0f74fb2617e55e206e5859ded597ed5bb8188576",
-    "after_sha": "c34c4990d2919a67b479a74501a5875ce5cce974",
-    "head": "596e53ded08dadb715fb550019b11c3f6e703bec",
+    "after_sha": "a4afaaea2960ad36e89c2eccced6f44f1e0a91e6",
+    "head": "18b40714fa09d0521eb0f1674d5ad52e0cbc38ac",
     "pr": 3,
     "patch": "patches/nuttx/rp23xx-pio-rx-count.patch"
   },
@@ -59,8 +59,8 @@
     ],
     "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
     "before_sha": "0dc4de3978dbba316a98b46d95df9336d1489d84",
-    "after_sha": "ea7af0946feb9d9cc532ead47e51502ebbcfc3c2",
-    "head": "881ba34d80a628754b7f40d1824de5379c7c1fde",
+    "after_sha": "ea8fee62dacedb0efe8486209eebe7d13cdc8956",
+    "head": "8e3f2395695528899a8bd569c63e2a5cb3078379",
     "pr": 5,
     "patch": "patches/nuttx/bluetooth-uuid-expansion.patch"
   },

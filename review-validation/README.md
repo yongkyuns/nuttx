@@ -32,7 +32,7 @@ git -C nxrs fetch --depth=1 https://github.com/yongkyuns/nxrs.git 51ca76026a5fcf
 python3 "$KIT/host-check.py" nuttx apps nxrs
 ```
 
-All eight tests should report OK. To run one, append `--case <slug>` from [cases.json](cases.json). For #3 in particular, use `--case rp23xx-pio-rx-count`: the host instruction model checks 36 receive-length cases. The original PIO program samples one extra bit and the corrected setup matches the expected count. Ordinary physical Wi-Fi traffic alone did not reproduce a packet-delivery improvement.
+All eight tests should report OK. To run one, append `--case <slug>` from [cases.json](cases.json). For #3 in particular, use `--case rp23xx-pio-rx-count`: the host instruction model checks 36 receive-length cases. The original PIO program samples one extra bit and the corrected setup matches the expected count. The direct RP2350 sample-count test below now verifies the extra sample on silicon.
 
 ## Build the hardware test images
 
@@ -121,7 +121,27 @@ ping -c 10 -s 256 <local-peer-ip>
 ping -c 10 -s 512 <local-peer-ip>
 ```
 
-Both firmware versions initialized, associated and obtained a DHCP lease. The matched run returned 40/40 stock and 38/40 patched pings. The host model establishes the counter correction; the physical radio workload is a compatibility check. Direct physical PIO bit-count measurement, router PAD capture and a physical camera lower-half test remain open.
+Both firmware versions initialized, associated and obtained a DHCP lease. The matched run returned 40/40 stock and 38/40 patched pings. The physical radio workload is a compatibility check. The direct PIO sample-count measurement is documented below. Live router PAD traffic capture remains open.
+
+### Direct RP2350 PIO sample count (#3)
+
+Repeat the Pico stock/patched build using only the #3 patch for the patched case and the same Pico configuration. Instead of the shared test application, install the PIO count test and extract the exact driver setup and program from the selected source revision:
+
+```sh
+cp "$KIT/pio-count.c" apps/examples/hello/hello_main.c
+python3 "$KIT/extract-pio.py" nuttx/arch/arm/src/rp23xx/rp23xx_cyw43439.c apps/examples/hello
+```
+
+Use the same private RP23xx include paths and Pico build steps above. On a Pico 2 W with GP2 unconnected, the test configures GP2 as an internally pulled-up input. It uses the actual native read-loop instructions, the extracted Y-register setup and the original 32-bit autopush mode on a physical PIO state machine. A test-only push after the loop emits the residual input shift register so the number of ones equals the number of samples. The test does not drive the radio pins.
+
+Run `hwcheck` in NuttShell on each image. Expected:
+
+```text
+Stock:   PIO_COUNT_SUMMARY cases=36 exact=0 extra=36 invalid=0
+Patched: PIO_COUNT_SUMMARY cases=36 exact=36 extra=0 invalid=0
+```
+
+The twelve transfer lengths from 1 to 2048 bytes are tested for all three bus functions, including the F1 delay. For a one-byte F0 read, the stock state machine samples 33 bits (tail 1), and the patched state machine samples exactly 32 (tail 0). This measures the executed PIO loop and actual silicon FIFO behavior with a controlled input. Live radio traffic is exercised separately.
 
 ### CoreS3 (ESP32-S3)
 
@@ -162,6 +182,46 @@ Expected output from the matched hardware run:
 | Total successful reads after both phases | 120 | 120 |
 
 The info-level log filled its 64 KiB buffer, so the retained message count is a lower bound. This test exercises real BLE traffic and verifies the selected log severity. The independent host source check covers preservation of the existing fault diagnostics.
+
+### Physical CoreS3 GC0308 scalar controls (#8)
+
+CoreS3 has a GC0308 camera with the reset on AW9523 P1_0 and I2C SDA/SCL on GPIO12/11. [Board pin map](https://docs.m5stack.com/en/core/CoreS3). The scalar-control test uses the actual NuttX GC0308 sensor driver and the real I2C peripheral, with idle data callbacks because no frame acquisition is requested. Reset only the camera's documented expander bit, preserving the other outputs. The physical sensor is identified by chip ID 0x9b. The fixture records the scalar size handed to the native sensor without altering its behavior, reads back the actual mirror register, and waits 50 ms after writes for the register to settle.
+
+Use a clean source pair for each image. Stock uses no patches; the patched run applies only #5 and #8. Use `cores3-camera.config` instead of `cores3.config`. Install the shared app as above, with the added sensor test command and file:
+
+```sh
+cp "$KIT/hwcheck.c" apps/examples/hello/hello_main.c
+cp "$KIT/camera-qualification.c" apps/examples/hello/camera-qualification.c
+python3 - <<'PYSETUP'
+from pathlib import Path
+p = Path("apps/examples/hello/hello_main.c")
+s = p.read_text().replace("int main(int argc, char **argv)", "extern int real_camera_test(void);\n\nint main(int argc, char **argv)")
+s = s.replace("if (argc<2) return 1;", 'if (argc<2) return 1;\n  if (strcmp(argv[1],"camera")==0) return real_camera_test();')
+p.write_text(s)
+p = Path("apps/examples/hello/Makefile")
+s = p.read_text().replace("include $(APPDIR)/Application.mk", """ifeq ($(CONFIG_VIDEO_GC0308),y)
+CSRCS += camera-qualification.c
+CFLAGS += -I$(TOPDIR)/arch/xtensa/src/esp32s3
+endif
+
+include $(APPDIR)/Application.mk""")
+p.write_text(s)
+PYSETUP
+```
+
+Build and safely flash the CoreS3 as described above. On each image run `hwcheck uuid` and `hwcheck camera`. The patched UUID code includes the final full-file indentation fix. Expected native test results:
+
+| Measurement | Stock | Patched |
+| --- | ---: | ---: |
+| GC0308 ID | 0x9b | 0x9b |
+| Scalar GET / SET / readback delegated size | 0 / 0 / 0 | 4 / 4 / 4 |
+| Physical mirror register after setting HFLIP=1 | 1 | 1 |
+| Readback | 1 | 1 |
+| Unsupported brightness control | ENOTTY | ENOTTY |
+| Restored physical mirror bit | 0 | 0 |
+| Test exit status | 1 | 0 |
+
+The native GC0308 driver accepts the scalar despite size 0 before the patch, so the direct physical test isolates the metadata defect rather than requiring a sensor failure. The earlier emulated lower half rejects the invalid size, demonstrating the resulting generic ioctl error. [Full matched control output](camera-control-results.txt).
 
 ## Repeat and report
 

@@ -1,0 +1,12 @@
+IMAGE stock-settle
+PR5 uuid_values=65536 failures=65536
+PR8_CAMERA chip_id=0x9b status=0
+PR8_CAMERA register=0
+PR8_CAMERA get=0 size=0 value=0 set=0 size=0 requested=1 physical_register_status=0 mirror_bit=1 reread=0 size=0 value=1 unsupported=-1 errno=25 restore=0 restored_register_status=0 restored_mirror_bit=0
+camera result status=1
+IMAGE patched-settle
+PR5 uuid_values=65536 failures=0
+PR8_CAMERA chip_id=0x9b status=0
+PR8_CAMERA register=0
+PR8_CAMERA get=0 size=4 value=0 set=0 size=4 requested=1 physical_register_status=0 mirror_bit=1 reread=0 size=4 value=1 unsupported=-1 errno=25 restore=0 restored_register_status=0 restored_mirror_bit=0
+camera result status=0
