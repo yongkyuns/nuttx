@@ -933,7 +933,7 @@ config SIM_UART_BUFFER_SIZE
 config SIM_UART_PTY
 	bool "Create host pseudoterminals for simulated UART ports"
 	default n
-	depends on HOST_LINUX && SIM_UART_NUMBER >= 1
+	depends on (HOST_LINUX || HOST_MACOS) && SIM_UART_NUMBER >= 1
 	---help---
 		Open a new host pseudoterminal for each simulated UART
 		instead of opening an existing host serial device.  The

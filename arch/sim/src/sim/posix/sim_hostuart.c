@@ -308,6 +308,7 @@ int host_uart_openpty(const char *name)
   setrawmode(fd);
 
   printf("%s connected to pseudotty: %s\n", name, slave);
+  fflush(stdout);
 
   return fd;
 
