@@ -132,8 +132,8 @@ jobs:
       - name: Checkout nuttx repo
         uses: actions/checkout@v7
         with:
-          repository: apache/nuttx
-          ref: ${{ steps.gittargets.outputs.os_ref }}
+          repository: ${{ github.repository }}
+          ref: ${{ steps.gittargets.outputs.os_ref || github.sha }}
           path: sources/nuttx
           fetch-depth: 1
       - name: Checkout nuttx repo tags
@@ -143,7 +143,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: apache/nuttx-apps
-          ref: ${{ steps.gittargets.outputs.apps_ref }}
+          ref: ${{ steps.gittargets.outputs.apps_ref || '88cbf7b8225c5a711d5b06995b4493555fcc1253' }}
           path: sources/apps
           fetch-depth: 1
 

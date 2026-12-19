@@ -182,6 +182,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: apache/nuttx-apps
+          ref: 88cbf7b8225c5a711d5b06995b4493555fcc1253
           path: sources/apps
           fetch-depth: 1
 
@@ -443,19 +444,19 @@ jobs:
           BEFORE_SHA: ${{ github.event_name == 'push' && github.event.before || '' }}
         run: |
           set -o pipefail
-          ARGS=("$ELF" "$LD_PATHS"
-                --upload --github
-                --target-name "$TARGET_NAME"
-                --api-key "$MEMBROWSE_API_KEY"
-                # Limit overruns are reported as a "Request changes" review by
-                # the comment workflow, not as a failed build.
-                --dont-fail-on-alerts)
-          if [ -n "$MEMBROWSE_API_URL" ]; then
-            ARGS+=(--api-url "$MEMBROWSE_API_URL")
-          fi
-          # Override parent with previous tip; skip on branch creation (0s).
-          if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
-            ARGS+=(--base-sha "$BEFORE_SHA")
+          # A fork can analyze the same linked image without a service account.
+          ARGS=("$ELF" "$LD_PATHS")
+          if [ -n "$MEMBROWSE_API_KEY" ]; then
+            ARGS+=(--upload --github --target-name "$TARGET_NAME"
+                   --api-key "$MEMBROWSE_API_KEY" --dont-fail-on-alerts)
+            if [ -n "$MEMBROWSE_API_URL" ]; then
+              ARGS+=(--api-url "$MEMBROWSE_API_URL")
+            fi
+            if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+              ARGS+=(--base-sha "$BEFORE_SHA")
+            fi
+          else
+            echo "No MemBrowse service account configured; generating a local report."
           fi
           if [ -n "$MAP_FILE" ]; then
             ARGS+=(--map-file "$MAP_FILE")
