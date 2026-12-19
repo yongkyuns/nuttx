@@ -260,7 +260,9 @@ DMA_HANDLE rp23xx_dmachannel(void)
 
   nxmutex_unlock(&g_dmac.lock);
 
-  setbits_reg32(bit, RP23XX_DMA_INTS0);
+  /* INTS0 is write-one-to-clear: preserve other channels' completions. */
+
+  putreg32(bit, RP23XX_DMA_INTS0);
   setbits_reg32(bit, RP23XX_DMA_INTE0);
 
   /* Since we have reserved a DMA descriptor by taking a count from chansem,
@@ -305,7 +307,7 @@ void rp23xx_dmafree(DMA_HANDLE handle)
   setbits_reg32(1 << dmach->chan, RP23XX_DMA_CHAN_ABORT);
   putreg32(0, RP23XX_DMA_CTRL_TRIG(ch));
   clrbits_reg32(1 << dmach->chan, RP23XX_DMA_INTE0);
-  clrbits_reg32(1 << dmach->chan, RP23XX_DMA_INTS0);
+  putreg32(1 << dmach->chan, RP23XX_DMA_INTS0);
 
   /* Mark the channel no longer in use.  Clearing the in-use flag is an
    * atomic operation and so should be safe.
