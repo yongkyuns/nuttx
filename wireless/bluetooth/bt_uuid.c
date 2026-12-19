@@ -69,14 +69,15 @@ static void uuid_to_uuid128(FAR const struct bt_uuid_s *src,
 {
   switch (src->type)
     {
-    case BT_UUID_16:
-      *dst = g_uuid128_base;
-      memcpy(&dst->u.u128[2], &src->u.u16, sizeof(src->u.u16));
-      return;
+      case BT_UUID_16:
+        *dst = g_uuid128_base;
+        dst->u.u128[12] = (uint8_t)src->u.u16;
+        dst->u.u128[13] = (uint8_t)(src->u.u16 >> 8);
+        return;
 
-    case BT_UUID_128:
-      memcpy(dst, src, sizeof(*dst));
-      return;
+      case BT_UUID_128:
+        memcpy(dst, src, sizeof(*dst));
+        return;
     }
 }
 
@@ -108,11 +109,11 @@ int bt_uuid_cmp(FAR const struct bt_uuid_s *u1,
 
   switch (u1->type)
     {
-    case BT_UUID_16:
-      return (int)u1->u.u16 - (int)u2->u.u16;
+      case BT_UUID_16:
+        return (int)u1->u.u16 - (int)u2->u.u16;
 
-    case BT_UUID_128:
-      return memcmp(u1->u.u128, u2->u.u128, sizeof(u1->u.u128));
+      case BT_UUID_128:
+        return memcmp(u1->u.u128, u2->u.u128, sizeof(u1->u.u128));
     }
 
   return -EINVAL;
