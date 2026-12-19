@@ -680,6 +680,7 @@ static void hci_disconn_complete(FAR struct bt_buf_s *buf)
       return;
     }
 
+  conn->disconn_reason = evt->reason;
   bt_l2cap_disconnected(conn);
   bt_disconnected(conn);
 
