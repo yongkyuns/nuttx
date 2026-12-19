@@ -675,9 +675,11 @@ static int my_read(struct gspi_dev_s   *gspi,
   rp23xx_pio_sm_put(rp_io->pio, rp_io->pio_sm, 31);
   rp23xx_pio_sm_exec(rp_io->pio, rp_io->pio_sm, pio_encode_out(pio_x, 32));
 
-  /* RX bit length is 32 bits for each 4 bytes requested. */
+  /* Y-- executes one more iteration than its initial value. Round the
+   * receive extent to DMA words, then encode that bit count minus one.
+   */
 
-  bit_length = 32 * ((length + 3) / 4);
+  bit_length = 32 * ((length + 3) / 4) - 1;
 
   /* For F1 reads add 32 bits for delay */
 
