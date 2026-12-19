@@ -4,7 +4,14 @@ This kit lets reviewers repeat the before/after tests on original NuttX sources.
 
 ## Get the source
 
-Use a fresh, disposable working directory, with the NuttX and apps trees side by side. Point `KIT` to the absolute path of this directory (the directory containing this README). Install Git, Python 3, Clang for the host regressions, GNU Make and usual NuttX build prerequisites including Kconfig tools. On macOS, put GNU Make/POSIX build tools on PATH under their standard command names.
+Retrieve the validation kit from the review branch of the NuttX fork and set `KIT` in your shell. Use a fresh, disposable working directory, with the NuttX and apps trees side by side. Install Git, Python 3, Clang for the host regressions, GNU Make and usual NuttX build prerequisites including Kconfig tools. On macOS, put GNU Make/POSIX build tools on PATH under their standard command names.
+
+```sh
+git clone --depth=1 --branch review/hardware-validation-2026-12-19 https://github.com/yongkyuns/nuttx.git validation-kit
+KIT="$(cd validation-kit/review-validation && pwd)"
+mkdir lab
+cd lab
+```
 
 ```sh
 git init nuttx
@@ -89,7 +96,7 @@ Save `nuttx.uf2` and `.config` separately for each version. The absolute firmwar
 
 On a spare test board, enter BOOTSEL, save its full flash with `picotool save -a -v original.bin`, and verify with `picotool verify original.bin`. Store the backup privately. Use `picotool load -v nuttx.uf2` and `picotool reboot`. Select the correct device explicitly if multiple Picos are connected. After testing, enter BOOTSEL and restore with `picotool load -u -v original.bin`, verify the full backup, reboot and confirm the original firmware version.
 
-Open the USB CDC NuttShell at 115200 baud with DTR asserted. Reopen the serial connection if the first connection after a reboot has no prompt. Run each command on both builds and check the output and `echo $?`.
+Open the USB CDC NuttShell at 115200 baud with DTR asserted. Reopen the serial connection if the first connection after a reboot has no prompt. Run each command on both builds and check the output and `echo $?`. The matched physical run used this order: DHCP parser, video controls, PIO mapping/loopbacks, Wi-Fi workload, then the isolated DMA acknowledgement test. Run `hwcheck dma-ack` even when the stock mapping check fails.
 
 | Draft | Reproduction and result |
 | --- | --- |
