@@ -69,14 +69,14 @@ static void uuid_to_uuid128(FAR const struct bt_uuid_s *src,
 {
   switch (src->type)
     {
-    case BT_UUID_16:
-      *dst = g_uuid128_base;
-      memcpy(&dst->u.u128[2], &src->u.u16, sizeof(src->u.u16));
-      return;
+      case BT_UUID_16:
+        *dst = g_uuid128_base;
+        memcpy(&dst->u.u128[2], &src->u.u16, sizeof(src->u.u16));
+        return;
 
-    case BT_UUID_128:
-      memcpy(dst, src, sizeof(*dst));
-      return;
+      case BT_UUID_128:
+        memcpy(dst, src, sizeof(*dst));
+        return;
     }
 }
 
