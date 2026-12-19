@@ -109,11 +109,11 @@ int bt_uuid_cmp(FAR const struct bt_uuid_s *u1,
 
   switch (u1->type)
     {
-    case BT_UUID_16:
-      return (int)u1->u.u16 - (int)u2->u.u16;
+      case BT_UUID_16:
+        return (int)u1->u.u16 - (int)u2->u.u16;
 
-    case BT_UUID_128:
-      return memcmp(u1->u.u128, u2->u.u128, sizeof(u1->u.u128));
+      case BT_UUID_128:
+        return memcmp(u1->u.u128, u2->u.u128, sizeof(u1->u.u128));
     }
 
   return -EINVAL;
