@@ -28,6 +28,7 @@
  ****************************************************************************/
 
 #include <nuttx/config.h>
+#include <stdbool.h>
 #include <nuttx/net/netdev.h>
 
 #include <nuttx/wireless/ieee80211/bcmf_gspi.h>
@@ -61,6 +62,8 @@ typedef struct rp23xx_gspi_s
   uint8_t               gpio_data;    /* Data line -- idle low             */
   uint8_t               gpio_clock;   /* Clock line -- idle low            */
   uint8_t               gpio_intr;    /* May be shared with data           */
+  bool                  irq_enabled;  /* Radio daemon requested IRQ state  */
+  bool                  transferring; /* Shared data pin in use            */
 } rp23xx_gspi_t;
 
 /****************************************************************************
