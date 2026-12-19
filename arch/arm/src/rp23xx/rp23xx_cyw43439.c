@@ -150,9 +150,9 @@ static int my_init(gspi_dev_t  *gspi)
   irqstate_t            flags;
   int                   pio_sm;
   rp23xx_pio_sm_config  config =
-    {
-      0
-    };
+  {
+    0
+  };
 
   /* Make sure the cyw43439 chip is deselected, and off.
    * so we know it is reset
@@ -187,7 +187,10 @@ static int my_init(gspi_dev_t  *gspi)
 
       /* If we did not get one try the next pio block, if any. */
 
-      if (pio_sm < 0) continue;
+      if (pio_sm < 0)
+        {
+          continue;
+        }
 
       rp_io->pio_sm = pio_sm;
 
@@ -333,7 +336,10 @@ static int my_interrupt_enable(gspi_dev_t  *gspi,
 
   if (enable)
     {
-      if (--disable_count <= 0) rp23xx_gpio_enable_irq(rp_io->gpio_intr);
+      if (--disable_count <= 0)
+        {
+          rp23xx_gpio_enable_irq(rp_io->gpio_intr);
+        }
     }
   else
     {
@@ -657,9 +663,9 @@ static int my_read(struct gspi_dev_s   *gspi,
    * bits to transmit to the chip. Since we only send the 32-bit command
    * word we set X to 31.
    *
-   * We load Y with the number of bits to read.  This is based on the
-   * byte count in "length" which we round up to a 32-bit boundary so the
-   * pio program will be sure to autopush the final data to the output fifo.
+   * We load Y with one less than the number of bits to read.  This is
+   * based on the byte count in "length" which we round up to a 32-bit
+   * boundary so PIO autopushes the final data to the output fifo.
    *
    * This is slightly magical.  The way we load the X is to first
    * push the number of bits to transmit onto the transmit fifo.
@@ -684,6 +690,15 @@ static int my_read(struct gspi_dev_s   *gspi,
   if (function == gspi_f1_backplane)
     {
       bit_length += 32;
+    }
+
+  /* Y-- executes one more iteration than its initial value.  Avoid
+   * subtracting from an empty extent.
+   */
+
+  if (bit_length > 0)
+    {
+      bit_length--;
     }
 
   rp23xx_pio_sm_put(rp_io->pio, rp_io->pio_sm, bit_length);
