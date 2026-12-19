@@ -75,11 +75,8 @@ jobs:
         with:
           repository: ${{ env.APPS_REPOSITORY }}
           ref: >-
-            ${{ env.APPS_REPOSITORY == github.repository && github.sha
-              || inputs.companion_ref || github.base_ref
-              || (startsWith(github.ref, 'refs/heads/releases/')
-                && github.ref_name)
-              || 'master' }}
+            ${{ inputs.companion_ref ||
+              '88cbf7b8225c5a711d5b06995b4493555fcc1253' }}
           path: apps
           persist-credentials: false
 
