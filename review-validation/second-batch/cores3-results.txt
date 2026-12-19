@@ -1,0 +1,18 @@
+IMAGE stock
+BLE_START status=0 errno=0
+BLE peer cycle 1: requests=3 commands=3
+BLE peer cycle 2: requests=6 commands=6
+BLE peer cycle 3: requests=9 commands=9
+BLE peer exit=0
+BLE_WRITES requests=9 commands=0 prefixed=9 unexpected=0
+BLE_REASON connected=3 disconnected=3 controller_events=3 reason_available=0 matches=0 cleared_slots=0 last_event=19 last_observed=0
+hwcheck status=1
+IMAGE patched
+BLE_START status=0 errno=0
+BLE peer cycle 1: requests=3 commands=3
+BLE peer cycle 2: requests=6 commands=6
+BLE peer cycle 3: requests=9 commands=9
+BLE peer exit=0
+BLE_WRITES requests=9 commands=9 prefixed=0 unexpected=0
+BLE_REASON connected=3 disconnected=3 controller_events=3 reason_available=1 matches=3 cleared_slots=3 last_event=19 last_observed=19
+hwcheck status=0

@@ -1,0 +1,36 @@
+IMAGE stock
+WLAN ifup status=0
+hwcheck encoding status=1
+ENCODING_IOCTL stage=0 clear=-1 error=22 implicit_none=-1 error=22
+hwcheck gspi status=1
+GSPI_RX header_only_ok=0/16 reads=0 frees=0 outstanding=0 credit=0
+GSPI_RX padded_ok=8/16 reads=8 frees=0 outstanding=8
+GSPI_RX rejected_header=-22 frees=0 outstanding=1 aborts=1
+WLAN scan 1: status=0 AP_count=9
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=10
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+WLAN ping payload=16: status=1 tx_rx=('10', '9')
+WLAN ping payload=64: status=0 tx_rx=('10', '10')
+WLAN ping payload=256: status=0 tx_rx=('10', '10')
+WLAN ping payload=512: status=0 tx_rx=('10', '10')
+IMAGE patched
+WLAN ifup status=0
+hwcheck encoding status=0
+ENCODING_IOCTL stage=0 clear=0 error=0 implicit_none=-1 error=22
+hwcheck gspi status=0
+GSPI_RX header_only_ok=16/16 reads=16 frees=16 outstanding=0 credit=37
+GSPI_RX padded_ok=16/16 reads=16 frees=16 outstanding=0
+GSPI_RX rejected_header=-22 frees=1 outstanding=0 aborts=1
+WLAN scan 1: status=0 AP_count=10
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=10
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+WLAN ping payload=16: status=0 tx_rx=('10', '10')
+WLAN ping payload=64: status=0 tx_rx=('10', '10')
+WLAN ping payload=256: status=0 tx_rx=('10', '10')
+WLAN ping payload=512: status=0 tx_rx=('10', '10')

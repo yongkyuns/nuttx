@@ -1,0 +1,77 @@
+[
+  {
+    "repo": "nuttx",
+    "slug": "bcmf-disabled-encoding",
+    "source": "upstream/nuttx/patches/0009-bcmf-accept-disabled-encoding.patch",
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "files": [
+      {
+        "path": "drivers/wireless/ieee80211/bcm43xxx/bcmf_driver.c",
+        "before_sha": "8f45aba550b338997cdb3efac4638d28e2f55b52",
+        "after_sha": "df366c5abab0db2fe5833b969c6f086b05cfa147"
+      }
+    ],
+    "head": "a6a612dc2ee0145b8f3d7538bb610b12432c945e"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "bcmf-gspi-rx-ownership",
+    "source": "upstream/nuttx/patches/0013-bcmf-gspi-release-receive-frames.patch",
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "files": [
+      {
+        "path": "drivers/wireless/ieee80211/bcm43xxx/bcmf_gspi_f2_frame.c",
+        "before_sha": "65847146ee2d514ff955d87d4458a2c08acdde96",
+        "after_sha": "1ef2ca03b06408ba3000577eee88643c45ec5b40"
+      }
+    ],
+    "head": "69a174b55264e1045424e21bf9d5d1cf174b27a6"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "bluetooth-disconnect-reason",
+    "source": "upstream/nuttx/patches/0051-bluetooth-retain-disconnect-reason.patch",
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "files": [
+      {
+        "path": "wireless/bluetooth/bt_conn.h",
+        "before_sha": "8ed45a0e385726f1728d916028f77973de18727b",
+        "after_sha": "d3e7ccc0ca246559fa8986249aef2835af58b6a7"
+      },
+      {
+        "path": "wireless/bluetooth/bt_hcicore.c",
+        "before_sha": "1e414bf0b1da861f47b18659f854aaea1c78dc73",
+        "after_sha": "8dab3510e8b6f7c55b68193ab52539851d710939"
+      }
+    ],
+    "head": "f04099ce7ddbcdc004c9959abe5ea9df3951cc15"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "bluetooth-write-command",
+    "source": "upstream/nuttx/patches/0139-bluetooth-strip-write-command-handle.patch",
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "files": [
+      {
+        "path": "wireless/bluetooth/bt_att.c",
+        "before_sha": "bdc984ee794882ed9e6275dc3b868cacc1b9cd2a",
+        "after_sha": "fa91b233308f6ad62a779ed80268a0e773e96b1c"
+      }
+    ],
+    "head": "f87c8384e53f58154782b714672cc848b8d6bd9f"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "sim-macos-archive-replace",
+    "source": "upstream/nuttx/patches/0136-sim-replace-macos-archive-members.patch",
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "files": [
+      {
+        "path": "tools/macar-qcs.sh",
+        "before_sha": "9791e0999e8140be20a89f9c122adb212aad96d9",
+        "after_sha": "449abb07b1ae0b58001f6bc3c3be605b3c616e02"
+      }
+    ],
+    "head": "3009284ddcb1c0e0f05cc00cfe2f1c67349f0cd1"
+  }
+]

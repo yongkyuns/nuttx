@@ -1,0 +1,37 @@
+bcmf-disabled-encoding stock
+ENCODING clear=-22 pending=1 empty=0
+bcmf-disabled-encoding patched
+ENCODING clear=0 pending=0 empty=1
+bcmf-disabled-encoding matched before/after PASS
+bcmf-gspi-rx-ownership stock
+GSPI_RX header_only_ok=0/16 reads=0 frees=0 outstanding=0 credit=0
+GSPI_RX padded_ok=8/16 reads=8 frees=0 outstanding=8
+GSPI_RX rejected_header=-22 frees=0 outstanding=1 aborts=1
+bcmf-gspi-rx-ownership patched
+GSPI_RX header_only_ok=16/16 reads=16 frees=16 outstanding=0 credit=37
+GSPI_RX padded_ok=16/16 reads=16 frees=16 outstanding=0
+GSPI_RX rejected_header=-22 frees=1 outstanding=0 aborts=1
+bcmf-gspi-rx-ownership matched before/after PASS
+bluetooth-disconnect-reason stock
+DISCONNECT observer_reason=0/256 ignored_events=2/2
+bluetooth-disconnect-reason patched
+DISCONNECT observer_reason=256/256 ignored_events=2/2
+bluetooth-disconnect-reason matched before/after PASS
+bluetooth-write-command stock
+ATT_WRITE expected=0 command_value_length=2
+ATT_WRITE expected=1 command_value_length=3
+ATT_WRITE expected=3 command_value_length=5
+ATT_WRITE expected=20 command_value_length=22
+ATT_WRITE requests=4/4 commands=0/4
+bluetooth-write-command patched
+ATT_WRITE expected=0 command_value_length=0
+ATT_WRITE expected=1 command_value_length=1
+ATT_WRITE expected=3 command_value_length=3
+ATT_WRITE expected=20 command_value_length=20
+ATT_WRITE requests=4/4 commands=4/4
+bluetooth-write-command matched before/after PASS
+sim-macos-archive-replace stock
+MAC_ARCHIVE members=2 linked_value=7
+sim-macos-archive-replace patched
+MAC_ARCHIVE members=1 linked_value=11
+sim-macos-archive-replace matched before/after PASS

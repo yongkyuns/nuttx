@@ -1,0 +1,20 @@
+--- a/wireless/bluetooth/bt_conn.h
++++ b/wireless/bluetooth/bt_conn.h
+@@ -77,6 +77,7 @@
+ {
+   uint16_t handle;
+   uint8_t role;
++  uint8_t disconn_reason;       /* Last HCI disconnect reason, before callbacks */
+   bt_atomic_t flags[1];
+ 
+   bt_addr_le_t src;
+--- a/wireless/bluetooth/bt_hcicore.c
++++ b/wireless/bluetooth/bt_hcicore.c
+@@ -680,6 +680,7 @@
+       return;
+     }
+ 
++  conn->disconn_reason = evt->reason;
+   bt_l2cap_disconnected(conn);
+   bt_disconnected(conn);
+ 

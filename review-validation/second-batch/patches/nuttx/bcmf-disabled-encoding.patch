@@ -1,0 +1,21 @@
+--- a/drivers/wireless/ieee80211/bcm43xxx/bcmf_driver.c
++++ b/drivers/wireless/ieee80211/bcm43xxx/bcmf_driver.c
+@@ -1945,6 +1945,18 @@
+       case IW_ENCODE_ALG_CCMP:
+         break;
+       case IW_ENCODE_ALG_NONE:
++        if (ext->key_len != 0 ||
++            (iwr->u.encoding.flags & IW_ENCODE_DISABLED) == 0)
++          {
++            return -EINVAL;
++          }
++
++        /* Discard a staged key before an open association. */
++
++        priv->auth_pending = false;
++        explicit_bzero(&priv->auth_pmk, sizeof(priv->auth_pmk));
++        return OK;
++
+       case IW_ENCODE_ALG_WEP:
+       default:
+         wlerr("Unknown algo %d\n", ext->alg);

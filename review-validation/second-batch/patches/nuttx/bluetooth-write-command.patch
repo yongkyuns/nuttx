@@ -1,0 +1,10 @@
+--- a/wireless/bluetooth/bt_att.c
++++ b/wireless/bluetooth/bt_att.c
+@@ -1650,6 +1650,7 @@
+   req = (FAR void *)data->data;
+ 
+   handle = BT_LE162HOST(req->handle);
++  bt_buf_consume(data, sizeof(*req));
+ 
+   wlinfo("handle 0x%04x\n", handle);
+ 

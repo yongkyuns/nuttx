@@ -1,0 +1,32 @@
+--- a/drivers/wireless/ieee80211/bcm43xxx/bcmf_gspi_f2_frame.c
++++ b/drivers/wireless/ieee80211/bcm43xxx/bcmf_gspi_f2_frame.c
+@@ -156,7 +156,7 @@
+ 
+   /* Request free frame buffer */
+ 
+-  if (frame_length <= sizeof(f2_frame_header_t))
++  if (frame_length < sizeof(f2_frame_header_t))
+     {
+       return -EINVAL;
+     }
+@@ -216,8 +216,8 @@
+ 
+       bcmf_hexdump((FAR uint8_t *)header, MIN(header->size, 64), 0);
+ 
+-      f2_frame_rx_fail(gbus, false);
+-      return -EINVAL;
++      ret = -EINVAL;
++      goto exit_abort;
+     }
+ 
+   /* Process and validate header */
+@@ -234,7 +234,8 @@
+     {
+       /* Flow control update packet with no data */
+ 
+-      return OK;
++      ret = OK;
++      goto exit_free_frame;
+     }
+ 
+   /* Update frame structure */
