@@ -4238,6 +4238,10 @@ static int capture_open(FAR struct file *filep)
             {
               initialize_resources(cmng);
             }
+          else
+            {
+              IMGSENSOR_UNINIT(cmng->imgsensor);
+            }
         }
       else
         {
