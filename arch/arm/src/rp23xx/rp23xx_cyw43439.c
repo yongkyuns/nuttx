@@ -150,9 +150,9 @@ static int my_init(gspi_dev_t  *gspi)
   irqstate_t            flags;
   int                   pio_sm;
   rp23xx_pio_sm_config  config =
-    {
-      0
-    };
+  {
+    0
+  };
 
   /* Make sure the cyw43439 chip is deselected, and off.
    * so we know it is reset
@@ -187,7 +187,10 @@ static int my_init(gspi_dev_t  *gspi)
 
       /* If we did not get one try the next pio block, if any. */
 
-      if (pio_sm < 0) continue;
+      if (pio_sm < 0)
+        {
+          continue;
+        }
 
       rp_io->pio_sm = pio_sm;
 
@@ -328,20 +331,47 @@ static int my_set_isr(gspi_dev_t  *gspi,
 static int my_interrupt_enable(gspi_dev_t  *gspi,
                                bool             enable)
 {
-  rp23xx_gspi_t *rp_io         = (rp23xx_gspi_t *)(gspi->io_dev);
-  static int         disable_count = 0;
+  rp23xx_gspi_t *rp_io = (rp23xx_gspi_t *)(gspi->io_dev);
+  irqstate_t flags = enter_critical_section();
 
-  if (enable)
+  /* The radio daemon sets IRQ state independently from the temporary shared
+   * data pin mask. A transfer must not override a newer daemon request.
+   */
+
+  rp_io->irq_enabled = enable;
+  if (enable && !rp_io->transferring)
     {
-      if (--disable_count <= 0) rp23xx_gpio_enable_irq(rp_io->gpio_intr);
+      rp23xx_gpio_enable_irq(rp_io->gpio_intr);
     }
   else
     {
       rp23xx_gpio_disable_irq(rp_io->gpio_intr);
-      ++disable_count;
     }
 
+  leave_critical_section(flags);
   return OK;
+}
+
+/****************************************************************************
+ * Name: my_transfer_irq
+ ****************************************************************************/
+
+static void my_transfer_irq(gspi_dev_t *gspi, bool transferring)
+{
+  rp23xx_gspi_t *rp_io = (rp23xx_gspi_t *)(gspi->io_dev);
+  irqstate_t flags = enter_critical_section();
+
+  rp_io->transferring = transferring;
+  if (!transferring && rp_io->irq_enabled)
+    {
+      rp23xx_gpio_enable_irq(rp_io->gpio_intr);
+    }
+  else
+    {
+      rp23xx_gpio_disable_irq(rp_io->gpio_intr);
+    }
+
+  leave_critical_section(flags);
 }
 
 /****************************************************************************
@@ -461,7 +491,7 @@ static int my_write(struct gspi_dev_s   *gspi,
 
   /* Disable interrupts so data won't trigger interrupt. */
 
-  my_interrupt_enable(gspi, false);
+  my_transfer_irq(gspi, true);
 
   /* Make sure the clock and data pins direction set to output. */
 
@@ -557,7 +587,7 @@ static int my_write(struct gspi_dev_s   *gspi,
    * pulled high by rp23xx's gpio pullup.
    */
 
-  my_interrupt_enable(gspi, true);
+  my_transfer_irq(gspi, false);
 
   /* Release the exclusive lock */
 
@@ -691,7 +721,7 @@ static int my_read(struct gspi_dev_s   *gspi,
 
   /* Disable interrupts so data won't trigger interrupt. */
 
-  my_interrupt_enable(gspi, false);
+  my_transfer_irq(gspi, true);
 
   /* Make sure the clock and data pins direction set to output. */
 
@@ -776,7 +806,7 @@ static int my_read(struct gspi_dev_s   *gspi,
    * pulled high by rp23xx's gpio pullup.
    */
 
-  my_interrupt_enable(gspi, true);
+  my_transfer_irq(gspi, false);
 
   /* Release the exclusive lock */
 
