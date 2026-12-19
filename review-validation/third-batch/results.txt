@@ -1,0 +1,181 @@
+Physical Pico 2 W (RP2350/CYW43439), Arm GNU GCC 16.2.0, arm64 macOS
+NuttX ea17c68998b07d616f6c62e484ae239403220265; Apps 88cbf7b8225c5a711d5b06995b4493555fcc1253.
+Identical effective configurations. Normalized config SHA-256 a5171327395a7921e59c3817ff0098b36ba4abe4d2903e1bf609d5712e92055b
+CYW43439 Wi-Fi binary SHA-256 95fec95d0bdbe59ab0906cfc4f56d9dbea089fe5f8f668650d2d5c160ccc0c81.
+Stock: test-only fixture. Candidate: all three independent production fixes, same test fixture.
+stock UF2 SHA-256 98649dbbd28c0cb3aab82b04aa28f42b18f4822af1ed7b7ad5ea557d2c7fbdcc
+FLASH:      521652 B         4 MB     12.44%
+RAM:      128968 B       512 KB     24.60%
+Generating: nuttx.uf2
+Done.
+patched UF2 SHA-256 be10a1596639e64689359e7cdda6b804993ac5a781cb5b865b0984641464da79
+FLASH:      521668 B         4 MB     12.44%
+RAM:      128968 B       512 KB     24.60%
+Generating: nuttx.uf2
+Done.
+
+runtime.txt
+Original Pico flash read and verified (4 MiB)
+IMAGE stock
+NuttX  0.0.0 ea17c689-dirty Dec 19 2026 16:29:25 arm raspberrypi-pico-2-w
+CYW_SETUP null=1 errno=-5 caller_result=5
+CHECK hwcheck errno exit=1
+DMESG flag=-C write=0 exit=1 printed=0 remains=1 pass=0
+DMESG flag=-c write=0 exit=0 printed=1 remains=1 pass=0
+DMESG flag=-C write=0 exit=1 printed=0 remains=1 pass=0
+DMESG flag=-c write=0 exit=0 printed=1 remains=1 pass=0
+DMESG flag=-C write=0 exit=1 printed=0 remains=1 pass=0
+DMESG flag=-c write=0 exit=0 printed=1 remains=1 pass=0
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_SUMMARY passed=9/12
+CHECK hwcheck udp-local exit=1
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=10
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=7
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_SUMMARY passed=9/12
+UDP_PEER requests=12/12
+UDP_PEER exit=1
+WLAN ping status=0 tx_rx=('5', '5')
+IMAGE patched
+NuttX  0.0.0 ea17c689-dirty Dec 19 2026 16:30:33 arm raspberrypi-pico-2-w
+CYW_SETUP null=1 errno=5 caller_result=-5
+CHECK hwcheck errno exit=0
+DMESG flag=-C write=0 exit=0 printed=0 remains=0 pass=1
+DMESG flag=-c write=0 exit=0 printed=1 remains=0 pass=1
+DMESG flag=-C write=0 exit=0 printed=0 remains=0 pass=1
+DMESG flag=-c write=0 exit=0 printed=1 remains=0 pass=1
+DMESG flag=-C write=0 exit=0 printed=0 remains=0 pass=1
+DMESG flag=-c write=0 exit=0 printed=1 remains=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_SUMMARY passed=12/12
+CHECK hwcheck udp-local exit=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=9
+WLAN scan 2: status=0 AP_count=8
+WLAN scan 3: status=0 AP_count=8
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_SUMMARY passed=12/12
+UDP_PEER requests=12/12
+UDP_PEER exit=0
+WLAN ping status=1 tx_rx=('5', '0')
+RESTORE PASS 4 MiB byte-verified; original firmware boot confirmed
+
+radio-recheck.txt
+Original Pico flash read and verified (4 MiB)
+IMAGE stock
+NuttX  0.0.0 ea17c689-dirty Dec 19 2026 16:29:25 arm raspberrypi-pico-2-w
+CYW_SETUP null=1 errno=-5 caller_result=5
+CHECK hwcheck errno exit=1
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=8
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=10
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+Pico-to-Mac before status=0 tx_rx=('5', '5')
+Mac-to-Pico before status=0 tx_rx=('5', '5')
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=-1 errno=11 ms=410 pass=0
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_SUMMARY passed=9/12
+UDP_PEER requests=12/12
+UDP_PEER exit=1
+Pico-to-Mac after status=0 tx_rx=('5', '5')
+Mac-to-Pico after status=0 tx_rx=('5', '5')
+IMAGE patched
+NuttX  0.0.0 ea17c689-dirty Dec 19 2026 16:30:33 arm raspberrypi-pico-2-w
+CYW_SETUP null=1 errno=5 caller_result=-5
+CHECK hwcheck errno exit=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=10
+WLAN scan 2: status=0 AP_count=9
+WLAN scan 3: status=0 AP_count=10
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+Pico-to-Mac before status=0 tx_rx=('5', '5')
+Mac-to-Pico before status=0 tx_rx=('5', '5')
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_RESULT case=zero-blocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=data-blocking poll=1 ret=1 errno=0 ms=0 pass=1
+UDP_RESULT case=zero-nonblocking poll=1 ret=0 errno=0 ms=0 pass=1
+UDP_RESULT case=empty-nonblocking poll=0 ret=-1 errno=11 ms=0 pass=1
+UDP_SUMMARY passed=12/12
+UDP_PEER requests=12/12
+UDP_PEER exit=0
+Pico-to-Mac after status=0 tx_rx=('5', '5')
+Mac-to-Pico after status=0 tx_rx=('5', '5')
+RESTORE PASS 4 MiB byte-verified; original firmware boot confirmed

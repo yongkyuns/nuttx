@@ -1,0 +1,23 @@
+--- a/nshlib/nsh_fscmds.c
++++ b/nshlib/nsh_fscmds.c
+@@ -1090,7 +1090,8 @@
+   int fd;
+   int option;
+ 
+-  if (argc > 1 && (option = getopt(argc, argv, "cC:")) != ERROR)
++  optind = 0;
++  if (argc > 1 && (option = getopt(argc, argv, "cC")) != ERROR)
+     {
+       switch (option)
+         {
+--- a/nshlib/nsh_command.c
++++ b/nshlib/nsh_command.c
+@@ -215,7 +215,7 @@
+ #endif
+ 
+ #if defined(CONFIG_RAMLOG_DEVPATH) && !defined(CONFIG_NSH_DISABLE_DMESG)
+-  CMD_MAP("dmesg",    cmd_dmesg,    1, 2, "[-c,--clear |-C,--read-clear]"),
++  CMD_MAP("dmesg",    cmd_dmesg,    1, 2, "[-c] read/clear, [-C] clear"),
+ #endif
+ 
+ #ifndef CONFIG_NSH_DISABLE_ECHO

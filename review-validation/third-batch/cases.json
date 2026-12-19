@@ -1,0 +1,49 @@
+[
+  {
+    "repo": "nuttx",
+    "slug": "udp-zero-length",
+    "source": "upstream/nuttx/patches/0005-net-udp-return-zero-length-datagrams-from-readahead.patch",
+    "base": "ea17c68998b07d616f6c62e484ae239403220265",
+    "files": [
+      {
+        "path": "net/udp/udp_recvfrom.c",
+        "before_sha": "4b4e56cd9f6d1d66c54493221785629e2369aba0",
+        "after_sha": "5321977e29974afbc69da34364a99666e10a4e56"
+      }
+    ],
+    "head": "5aa666920df9e361a00dbed67f9457b0525bb5d7"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "rp23xx-cyw-errno",
+    "source": "upstream/nuttx/patches/0012-rp23xx-cyw43439-backport-compatibility.patch",
+    "base": "ea17c68998b07d616f6c62e484ae239403220265",
+    "files": [
+      {
+        "path": "arch/arm/src/rp23xx/rp23xx_cyw43439.c",
+        "before_sha": "0f74fb2617e55e206e5859ded597ed5bb8188576",
+        "after_sha": "eb7ef03bdb84b24f2aa535feb7c540e86e411b31"
+      }
+    ],
+    "head": "6ed9f06e506bcfb105276d061da3f81d914b44ec"
+  },
+  {
+    "repo": "nuttx-apps",
+    "slug": "nsh-dmesg-options",
+    "source": "upstream/nuttx-apps/patches/0002-nsh-dmesg-reset-options.patch",
+    "base": "88cbf7b8225c5a711d5b06995b4493555fcc1253",
+    "files": [
+      {
+        "path": "nshlib/nsh_fscmds.c",
+        "before_sha": "7e7aef7ab5cf09987b7a9912e86969356b1128f1",
+        "after_sha": "028cbd9688e73732cb23988ad034ef4b3a0de031"
+      },
+      {
+        "path": "nshlib/nsh_command.c",
+        "before_sha": "f0eb427fafef422e921c227f3e20235daef1dd11",
+        "after_sha": "d6e7fb1ce516012f766613778b713f977308a130"
+      }
+    ],
+    "head": "328a78c06ad44cd5e46eee30e6d4212cc89cbca9"
+  }
+]
