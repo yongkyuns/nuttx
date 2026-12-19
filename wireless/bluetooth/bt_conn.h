@@ -77,6 +77,7 @@ struct bt_conn_s
 {
   uint16_t handle;
   uint8_t role;
+  uint8_t disconn_reason;       /* Last HCI disconnect reason, before callbacks */
   bt_atomic_t flags[1];
 
   bt_addr_le_t src;
