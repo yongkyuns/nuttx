@@ -1,0 +1,31 @@
+--- a/arch/arm/src/rp23xx/rp23xx_cyw43439.c
++++ b/arch/arm/src/rp23xx/rp23xx_cyw43439.c
+@@ -657,9 +657,9 @@
+    * bits to transmit to the chip. Since we only send the 32-bit command
+    * word we set X to 31.
+    *
+-   * We load Y with the number of bits to read.  This is based on the
+-   * byte count in "length" which we round up to a 32-bit boundary so the
+-   * pio program will be sure to autopush the final data to the output fifo.
++   * We load Y with one less than the number of bits to read.  This is
++   * based on the byte count in "length" which we round up to a 32-bit
++   * boundary so PIO autopushes the final data to the output fifo.
+    *
+    * This is slightly magical.  The way we load the X is to first
+    * push the number of bits to transmit onto the transmit fifo.
+@@ -686,6 +686,15 @@
+       bit_length += 32;
+     }
+ 
++  /* Y-- executes one more iteration than its initial value.  Avoid
++   * subtracting from an empty extent.
++   */
++
++  if (bit_length > 0)
++    {
++      bit_length--;
++    }
++
+   rp23xx_pio_sm_put(rp_io->pio, rp_io->pio_sm, bit_length);
+   rp23xx_pio_sm_exec(rp_io->pio, rp_io->pio_sm, pio_encode_out(pio_y, 32));
+ 

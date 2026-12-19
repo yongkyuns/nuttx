@@ -1,0 +1,11 @@
+--- a/wireless/bluetooth/bt_conn.c
++++ b/wireless/bluetooth/bt_conn.c
+@@ -435,7 +435,7 @@
+ 
+   sq_init(&fraglist);
+ 
+-  wlwarn("conn handle %u buf len %u\n", conn->handle, buf->len);
++  wlinfo("conn handle %u buf len %u\n", conn->handle, buf->len);
+ 
+   if (conn->state != BT_CONN_CONNECTED)
+     {

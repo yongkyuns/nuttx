@@ -1,0 +1,125 @@
+[
+  {
+    "repo": "nuttx",
+    "slug": "rp23xx-pio-rx-count",
+    "source": "upstream/nuttx/patches/0044-rp23xx-cyw43439-pio-rx-count.patch",
+    "path": "arch/arm/src/rp23xx/rp23xx_cyw43439.c",
+    "method": "test_cyw43439_pio_rx_count",
+    "headers": [],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "0f74fb2617e55e206e5859ded597ed5bb8188576",
+    "after_sha": "c34c4990d2919a67b479a74501a5875ce5cce974",
+    "head": "596e53ded08dadb715fb550019b11c3f6e703bec",
+    "pr": 3,
+    "patch": "patches/nuttx/rp23xx-pio-rx-count.patch"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "rp23xx-dma-ack",
+    "source": "upstream/nuttx/patches/0045-rp23xx-dma-preserve-pending-interrupts.patch",
+    "path": "arch/arm/src/rp23xx/rp23xx_dmac.c",
+    "method": "test_rp23xx_dma_status_acknowledges_owned_mask",
+    "headers": [
+      "arch/arm/src/rp23xx/rp23xx_dmac.h",
+      "arch/arm/src/rp23xx/hardware/rp23xx_dma.h",
+      "arch/arm/src/rp23xx/hardware/rp23xx_memorymap.h"
+    ],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "6936f6d8b2888bd75d935855b9bbff4d48695ea6",
+    "after_sha": "f1b3ea2ee17dad955fd5c25e8b96f394c4e8820d",
+    "head": "fe61cda8be87e982d73ec4a1f137b88311b6fd74",
+    "pr": 4,
+    "patch": "patches/nuttx/rp23xx-dma-ack.patch"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "rp23xx-pio-dreq",
+    "source": "upstream/nuttx/patches/0049-rp23xx-pio-dreq-index.patch",
+    "path": "arch/arm/src/rp23xx/rp23xx_pio.h",
+    "method": "test_rp23xx_pio_dreq_mapping",
+    "headers": [
+      "arch/arm/src/rp23xx/hardware/rp23xx_pio.h",
+      "arch/arm/src/rp23xx/hardware/rp23xx_dreq.h"
+    ],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "7a887d4a9a90fabaad376fd799e6723a7c9f1b42",
+    "after_sha": "a7aef0322bbadf7e31c33314026629394cbac189",
+    "head": "b195667328b553c4b0357dc283fec92472c840e8",
+    "pr": 6,
+    "patch": "patches/nuttx/rp23xx-pio-dreq.patch"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "bluetooth-uuid-expansion",
+    "source": "upstream/nuttx/patches/0063-bluetooth-expand-short-uuid-correctly.patch",
+    "path": "wireless/bluetooth/bt_uuid.c",
+    "method": "test_uuid_cross_width_comparison",
+    "headers": [
+      "include/nuttx/wireless/bluetooth/bt_uuid.h"
+    ],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "0dc4de3978dbba316a98b46d95df9336d1489d84",
+    "after_sha": "ea7af0946feb9d9cc532ead47e51502ebbcfc3c2",
+    "head": "881ba34d80a628754b7f40d1824de5379c7c1fde",
+    "pr": 5,
+    "patch": "patches/nuttx/bluetooth-uuid-expansion.patch"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "video-scalar-controls",
+    "source": "upstream/nuttx/patches/0084-video-initialize-scalar-control-wrappers.patch",
+    "path": "drivers/video/v4l2_cap.c",
+    "method": "test_scalar_video_controls_initialize_extended_requests",
+    "headers": [],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "502c99ed394cbf1b43fb057868eae13c431fd6b8",
+    "after_sha": "b259104975cdc2af27d59c90106124e29587ec1d",
+    "head": "deaa0b5d06157f1c517011215646cf1089591ab2",
+    "pr": 8,
+    "patch": "patches/nuttx/video-scalar-controls.patch"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "xtensa-wchar-limits",
+    "source": "upstream/nuttx/patches/0146-xtensa-compiler-wchar-limits.patch",
+    "path": "arch/xtensa/include/limits.h",
+    "method": "test_xtensa_wchar_limits_match_compiler_type_and_old_fallbacks",
+    "headers": [],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "a7831caf4225368034ba126e074364519fd9d10d",
+    "after_sha": "28df9769617e1600cde9a1c69efd486c6a3e69f6",
+    "head": "0bf93e6b8350f213112b9461eb5f4016de5150f5",
+    "pr": 9,
+    "patch": "patches/nuttx/xtensa-wchar-limits.patch"
+  },
+  {
+    "repo": "nuttx",
+    "slug": "bluetooth-acl-log-level",
+    "source": "upstream/nuttx/patches/0026-bluetooth-acl-send-log-level.patch",
+    "path": "wireless/bluetooth/bt_conn.c",
+    "method": "test_normal_acl_send_is_not_a_warning",
+    "headers": [],
+    "base": "cb51e9f947db5a949cd48bb80871869a8f9665a0",
+    "before_sha": "8a5af232c9d1373959442f8d4b862b4eccf56f9e",
+    "after_sha": "f6e913de252690ad9efd7a3adc20c4550756ebc4",
+    "head": "f5f909dce376502d67d2c487751ba5aaa51825cc",
+    "pr": 7,
+    "patch": "patches/nuttx/bluetooth-acl-log-level.patch"
+  },
+  {
+    "repo": "nuttx-apps",
+    "slug": "dhcpc-pad-option",
+    "source": "upstream/nuttx-apps/patches/0003-dhcpc-pad-option.patch",
+    "path": "netutils/dhcpc/dhcpc.c",
+    "method": "test_dhcpc_pad_preserves_message_type_and_lease_options",
+    "headers": [
+      "include/netutils/dhcpc.h"
+    ],
+    "base": "88cbf7b8225c5a711d5b06995b4493555fcc1253",
+    "before_sha": "f32cf79f192033ae6a9db45b70bb29750d2df7ba",
+    "after_sha": "7249d33ba3e0841c0dcd2ada3e5c57be3dbdb938",
+    "head": "40d1e9d95e87e0f1571d54fd9b5dc74421120a67",
+    "pr": 1,
+    "patch": "patches/apps/dhcpc-pad-option.patch"
+  }
+]

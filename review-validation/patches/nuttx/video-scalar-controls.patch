@@ -1,0 +1,31 @@
+--- a/drivers/video/v4l2_cap.c
++++ b/drivers/video/v4l2_cap.c
+@@ -3762,12 +3762,13 @@
+       return -EINVAL;
+     }
+ 
+-  memset(&ext_controls, 0, sizeof(struct v4l2_ext_controls));
+-  memset(&control, 0, sizeof(struct v4l2_ext_control));
++  memset(&ext_controls, 0, sizeof(ext_controls));
++  memset(&control, 0, sizeof(control));
+ 
+   /* Replace to VIDIOC_G_EXT_CTRLS format */
+ 
+   control.id = ctrl->id;
++  control.size = sizeof(ctrl->value);
+ 
+   ext_controls.ctrl_class = V4L2_CTRL_CLASS_USER;
+   ext_controls.count      = 1;
+@@ -3799,8 +3800,12 @@
+ 
+   /* Replace to VIDIOC_S_EXT_CTRLS format */
+ 
++  memset(&ext_controls, 0, sizeof(ext_controls));
++  memset(&control, 0, sizeof(control));
++
+   control.id    = ctrl->id;
+   control.value = ctrl->value;
++  control.size  = sizeof(ctrl->value);
+ 
+   ext_controls.ctrl_class = V4L2_CTRL_CLASS_USER;
+   ext_controls.count      = 1;

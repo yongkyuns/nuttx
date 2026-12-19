@@ -1,0 +1,25 @@
+--- a/wireless/bluetooth/bt_uuid.c
++++ b/wireless/bluetooth/bt_uuid.c
+@@ -69,14 +69,15 @@
+ {
+   switch (src->type)
+     {
+-    case BT_UUID_16:
+-      *dst = g_uuid128_base;
+-      memcpy(&dst->u.u128[2], &src->u.u16, sizeof(src->u.u16));
+-      return;
++      case BT_UUID_16:
++        *dst = g_uuid128_base;
++        dst->u.u128[12] = (uint8_t)src->u.u16;
++        dst->u.u128[13] = (uint8_t)(src->u.u16 >> 8);
++        return;
+ 
+-    case BT_UUID_128:
+-      memcpy(dst, src, sizeof(*dst));
+-      return;
++      case BT_UUID_128:
++        memcpy(dst, src, sizeof(*dst));
++        return;
+     }
+ }
+ 
