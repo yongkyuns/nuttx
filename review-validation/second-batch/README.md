@@ -64,7 +64,7 @@ The encoding exercise stages a fixed test key without attempting association and
 
 The gSPI test runs the actual driver receive logic compiled for the RP2350 with a deterministic local test frame pool and emulated gSPI I/O. Sixteen valid header-only and sixteen transport-padded credit updates exercise consumption, credit progression and cleanup. A bounded local error-path control verifies the buffer ownership rule. The patched calls all succeed for valid updates, return their buffers, and release the error-path buffer. The controlled unit workload is separate from radio transport.
 
-Run the [ordinary Wi-Fi workload](../README.md#pico-2-w-rp2350) after these checks (the interface is already up), using a private lab network and local peer. It verifies the real CYW43439 still scans, associates with WPA2, obtains a lease, and exchanges ICMP traffic. Stock returned 39/40 pings, patched 40/40. This is a compatibility check. An actual open-access-point association and observation of naturally occurring credit-only frames remain additional coverage.
+Run the [ordinary Wi-Fi workload](../README.md#pico-2-w-rp2350) after these checks (the interface is already up), using a private lab network and local peer. It verifies the real CYW43439 still scans, associates with WPA2, obtains a lease, and exchanges ICMP traffic. Stock returned 39/40 pings, patched 40/40. This is a compatibility check. An actual open-access-point association remains additional coverage. See the [separate native CYW43439 test](live-cyw/README.md) for the matched #11-only paced and burst workloads. Natural standalone credit updates were not observed.
 
 [Physical Pico output](pico-results.txt).
 

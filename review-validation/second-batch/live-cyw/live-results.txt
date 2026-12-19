@@ -1,0 +1,175 @@
+Pico 2 W (RP2350/CYW43439), Arm GNU GCC 16.2.0, macOS arm64
+NuttX cb51e9f947db5a949cd48bb80871869a8f9665a0, apps 88cbf7b8225c5a711d5b06995b4493555fcc1253
+Same effective Pico config as first review kit, including 32 frame buffers and Ethernet packet size 590.
+CYW43439 firmware SHA-256 95fec95d0bdbe59ab0906cfc4f56d9dbea089fe5f8f668650d2d5c160ccc0c81
+Only #11 applied in candidates, source blobs before test-only instrumentation:
+stock 65847146ee2d514ff955d87d4458a2c08acdde96
+patched 1ef2ca03b06408ba3000577eee88643c45ec5b40
+
+Paced builds:
+stock UF2 SHA-256 9b17a77736c2968511b7e4e6fb9ae0a8643ef21693609a39db62e4602b83ffbd
+Generating: nuttx.uf2
+patched UF2 SHA-256 eb2d00353d59c95c2f00b2239c0ad9507d3999ef9ac4168aec6a2f103e6f4020
+Generating: nuttx.uf2
+Original Pico flash read and verified (4 MiB)
+IMAGE stock
+NuttX  0.0.0 cb51e9f9-dirty Dec 19 2026 14:04:03 arm raspberrypi-pico-2-w
+STATS boot
+CYW_RX calls=0 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=0 free=0 outstanding=0 rx_fail=0 tx_fail=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=10
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=9
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+STATS after-association
+CYW_RX calls=121 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=151 free=150 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=300 attempted=300 sent=299 failed=1 bytes=64
+UDP target exit=1
+UDP local receiver distinct=299/300 invalid=0 bytes=64
+STATS after-udp-64
+CYW_RX calls=150 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=483 free=482 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=600 attempted=600 sent=600 failed=0 bytes=512
+UDP target exit=0
+UDP local receiver distinct=600/600 invalid=0 bytes=512
+STATS after-udp-512
+CYW_RX calls=198 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=1131 free=1130 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=900 attempted=8 sent=0 failed=8 bytes=1200
+UDP target exit=1
+UDP local receiver distinct=0/900 invalid=0 bytes=1200
+STATS after-udp-1200
+CYW_RX calls=200 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=1133 free=1132 outstanding=1 rx_fail=0 tx_fail=0
+WLAN final ping size=64 status=0 tx_rx=('5', '5')
+WLAN final ping size=512 status=0 tx_rx=('5', '5')
+STATS idle-final
+CYW_RX calls=215 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=1158 free=1157 outstanding=1 rx_fail=0 tx_fail=0
+IMAGE patched
+NuttX  0.0.0 cb51e9f9-dirty Dec 19 2026 14:04:17 arm raspberrypi-pico-2-w
+STATS boot
+CYW_RX calls=0 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=0 free=0 outstanding=0 rx_fail=0 tx_fail=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=9
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=10
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+STATS after-association
+CYW_RX calls=124 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=154 free=153 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=300 attempted=300 sent=296 failed=4 bytes=64
+UDP target exit=1
+UDP local receiver distinct=296/300 invalid=0 bytes=64
+STATS after-udp-64
+CYW_RX calls=153 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=483 free=482 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=600 attempted=600 sent=600 failed=0 bytes=512
+UDP target exit=0
+UDP local receiver distinct=599/600 invalid=0 bytes=512
+STATS after-udp-512
+CYW_RX calls=201 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=1131 free=1130 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=900 attempted=8 sent=0 failed=8 bytes=1200
+UDP target exit=1
+UDP local receiver distinct=0/900 invalid=0 bytes=1200
+STATS after-udp-1200
+CYW_RX calls=203 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=1133 free=1132 outstanding=1 rx_fail=0 tx_fail=0
+WLAN final ping size=64 status=0 tx_rx=('5', '5')
+WLAN final ping size=512 status=0 tx_rx=('5', '5')
+STATS idle-final
+CYW_RX calls=215 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=1155 free=1154 outstanding=1 rx_fail=0 tx_fail=0
+RESTORE PASS 4 MiB byte-verified; original firmware boot confirmed
+
+Burst builds:
+stock UF2 SHA-256 1b5809423b6b16ed459dae14e56b41ee199e020cf90d19f2b557588e9b369566
+Generating: nuttx.uf2
+patched UF2 SHA-256 bb23e6ce1b2fbb63502f4ae4ec66b32c46beb73ccfcb292f2218c4684cfaceab
+Generating: nuttx.uf2
+Original Pico flash read and verified (4 MiB)
+IMAGE stock
+NuttX  0.0.0 cb51e9f9-dirty Dec 19 2026 14:08:30 arm raspberrypi-pico-2-w
+STATS boot
+CYW_RX calls=0 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=0 free=0 outstanding=0 rx_fail=0 tx_fail=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=10
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=9
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+STATS after-association
+CYW_RX calls=121 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=151 free=150 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=2000 attempted=2000 sent=2000 failed=0 bytes=64
+UDP target exit=0
+UDP local receiver distinct=2000/2000 invalid=0 bytes=64
+STATS after-udp-64
+CYW_RX calls=281 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=2313 free=2312 outstanding=1 rx_fail=0 tx_fail=3
+CYW_UDP offered=2000 attempted=2000 sent=2000 failed=0 bytes=512
+UDP target exit=0
+UDP local receiver distinct=1988/2000 invalid=0 bytes=512
+STATS after-udp-512
+CYW_RX calls=441 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=4473 free=4472 outstanding=1 rx_fail=0 tx_fail=13
+Mac to Pico ping status=0 tx_rx=('60', '60')
+STATS after-incoming-ping
+CYW_RX calls=511 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=4543 free=4542 outstanding=1 rx_fail=0 tx_fail=13
+WLAN final ping size=64 status=0 tx_rx=('5', '5')
+WLAN final ping size=512 status=0 tx_rx=('5', '5')
+STATS idle-final
+CYW_RX calls=532 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=4574 free=4573 outstanding=1 rx_fail=0 tx_fail=13
+IMAGE patched
+NuttX  0.0.0 cb51e9f9-dirty Dec 19 2026 14:08:31 arm raspberrypi-pico-2-w
+STATS boot
+CYW_RX calls=0 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=0 free=0 outstanding=0 rx_fail=0 tx_fail=0
+WLAN ifup status=0 result=OK
+WLAN scan 1: status=0 AP_count=9
+WLAN scan 2: status=0 AP_count=10
+WLAN scan 3: status=0 AP_count=10
+WLAN configure_key status=0
+WLAN associate status=0
+WLAN DHCP status=0
+WLAN DHCP address allocated=True
+STATS after-association
+CYW_RX calls=129 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=159 free=158 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=2000 attempted=2000 sent=2000 failed=0 bytes=64
+UDP target exit=0
+UDP local receiver distinct=2000/2000 invalid=0 bytes=64
+STATS after-udp-64
+CYW_RX calls=286 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=2318 free=2317 outstanding=1 rx_fail=0 tx_fail=0
+CYW_UDP offered=2000 attempted=2000 sent=2000 failed=0 bytes=512
+UDP target exit=0
+UDP local receiver distinct=1993/2000 invalid=0 bytes=512
+STATS after-udp-512
+CYW_RX calls=445 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=4477 free=4476 outstanding=1 rx_fail=0 tx_fail=16
+Mac to Pico ping status=0 tx_rx=('60', '60')
+STATS after-incoming-ping
+CYW_RX calls=508 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=4540 free=4539 outstanding=1 rx_fail=0 tx_fail=16
+WLAN final ping size=64 status=0 tx_rx=('5', '5')
+WLAN final ping size=512 status=0 tx_rx=('5', '5')
+STATS idle-final
+CYW_RX calls=521 header_length=0 header_rejected=0 credit=0 padded=0 credit_freed=0 bad=0 bad_freed=0 rx_alloc_fail=0
+CYW_POOL capacity=32 inits=1 alloc=4563 free=4562 outstanding=1 rx_fail=0 tx_fail=16
+RESTORE PASS 4 MiB byte-verified; original firmware boot confirmed
