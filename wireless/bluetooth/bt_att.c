@@ -1650,6 +1650,7 @@ static uint8_t att_write_cmd(FAR struct bt_conn_s *conn,
   req = (FAR void *)data->data;
 
   handle = BT_LE162HOST(req->handle);
+  bt_buf_consume(data, sizeof(*req));
 
   wlinfo("handle 0x%04x\n", handle);
 
